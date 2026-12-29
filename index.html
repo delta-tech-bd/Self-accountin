@@ -104,7 +104,7 @@
 
     <script>
         (function () {
-            var GOOGLE_SCRIPT_API = "https://script.google.com/macros/s/AKfycbzMOghUGi7k7731YeWDhbuAI7my2ppD84ZjHLlgfXRndYdtbAMkKfMP0Q1uCda6B6g-Tg/exec";
+            var GOOGLE_SCRIPT_API = "https://script.google.com/macros/s/AKfycbxnBAVMkTkCFwie-8C0M892h2h8P_V5purBssCdSTjMly_3UcEabQAVb7vUzZgzWIVbxQ/exec";
             var TIMEOUT_MS = 25000;   // GAS cold start-এ ১০-১৫ সেকেন্ড লাগতে পারে
 
             var frame   = document.getElementById('appIframe');
@@ -136,8 +136,10 @@
                 clearTimeout(timer);
                 timer = setTimeout(showError, TIMEOUT_MS);
 
-                // retry-তে নতুন করে লোড হওয়ার জন্য t= প্যারামিটার
-                frame.src = GOOGLE_SCRIPT_API + "?loadApp=true&t=" + Date.now();
+                // প্রথমবার হুবহু আগের URL; শুধু "আবার চেষ্টা করুন" চাপলে t= যোগ হবে
+                openApp.tries = (openApp.tries || 0) + 1;
+                frame.src = GOOGLE_SCRIPT_API + "?loadApp=true" +
+                            (openApp.tries > 1 ? "&t=" + Date.now() : "");
             }
 
             // আইফ্রেম আসলেই লোড হলে তবেই লোডার সরবে (আগে সাথে সাথেই সরে যেত → কালো ফাঁকা স্ক্রিন দেখাতো)
